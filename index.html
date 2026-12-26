@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="./hero-bg.jpg" fetchpriority="high">
-  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMDAgMTAwJz48cmVjdCB3aWR0aD0nMTAwJyBoZWlnaHQ9JzEwMCcgcng9JzIyJyBmaWxsPScjM2I4MmY2Jy8+PHRleHQgeD0nNTAnIHk9JzczJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC1zaXplPSc2NCcgZm9udC13ZWlnaHQ9JzcwMCcgZmlsbD0nI2ZmZmZmZicgdGV4dC1hbmNob3I9J21pZGRsZSc+UzwvdGV4dD48L3N2Zz4=">
+  <link rel="icon" type="image/png" href="./logo.png">
   <style>
     :root {
       --bg: #0b1120;
@@ -158,11 +158,25 @@
     }
 
     .logo {
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: var(--blue);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
       transition: opacity 0.2s ease;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    .logo-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 900;
+      font-size: 22px;
+      color: #3b82f6;
+      letter-spacing: -0.5px;
     }
 
     .logo:hover {
@@ -870,6 +884,15 @@
     }
 
     @media (max-width: 767px) {
+      .logo-icon {
+        width: 32px;
+        height: 32px;
+      }
+
+      .logo-text {
+        font-size: 18px;
+      }
+
       .nav {
         display: none;
       }
@@ -1018,7 +1041,10 @@
   <a class="skip-link" href="#main-content">Перейти к содержимому</a>
   <header class="header" id="header">
     <div class="container header__inner">
-      <a class="logo" href="#top" aria-label="SEL-Tech — на главную">SEL-Tech</a>
+      <a href="#" class="logo" aria-label="СЭЛ-Тех — на главную">
+        <img src="./logo.png" alt="СЭЛ-Тех логотип" class="logo-icon">
+        <span class="logo-text">СЭЛ-Тех</span>
+      </a>
       <nav class="nav" aria-label="Основная навигация">
         <a href="#services">Услуги</a>
         <a href="#process">Как работаю</a>
