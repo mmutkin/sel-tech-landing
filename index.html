@@ -1035,6 +1035,44 @@
         animation-duration: 0.01ms !important;
       }
     }
+    .cb-calc-btn{display:block;width:100%;margin-top:16px;padding:10px 16px;background:transparent;border:1px solid #3b82f6;color:#3b82f6;border-radius:8px;font:700 14px Inter,sans-serif;cursor:pointer;transition:all 0.3s ease;text-align:center;}
+    .cb-calc-btn:hover{background:#3b82f6;color:#fff;}
+    .chatbot-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;}
+    .chatbot-modal[hidden]{display:none;}
+    .chatbot-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.7);}
+    .chatbot-window{position:relative;width:600px;max-width:92vw;max-height:90vh;background:#0f172a;border:1px solid #1f2937;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;animation:cbIn 0.25s ease;}
+    @keyframes cbIn{from{opacity:0;transform:scale(0.95);}to{opacity:1;transform:scale(1);}}
+    .chatbot-progress{height:4px;background:#1e293b;flex-shrink:0;}
+    .chatbot-progress-bar{height:100%;width:0;background:#3b82f6;transition:width 0.4s ease;}
+    .chatbot-header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid #1f2937;flex-shrink:0;}
+    .chatbot-title{font:700 18px Inter,sans-serif;color:#e2e8f0;}
+    .chatbot-close{background:none;border:none;color:#94a3b8;font-size:28px;cursor:pointer;line-height:1;padding:0;}
+    .chatbot-close:hover{color:#fff;}
+    .chatbot-body{padding:24px;overflow-y:auto;flex:1;}
+    .chatbot-question{font:700 20px Inter,sans-serif;color:#e2e8f0;margin-bottom:20px;animation:cbFade 0.3s ease;}
+    @keyframes cbFade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+    .chatbot-options{display:flex;flex-direction:column;gap:10px;}
+    .chatbot-option{background:#1e293b;border:1px solid #334155;color:#e2e8f0;padding:14px 18px;border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer;text-align:left;transition:0.2s;}
+    .chatbot-option:hover{border-color:#3b82f6;}
+    .chatbot-textarea{width:100%;min-height:120px;background:#1e293b;border:1px solid #334155;border-radius:10px;color:#e2e8f0;padding:14px;font:400 15px Inter,sans-serif;resize:vertical;box-sizing:border-box;}
+    .chatbot-textarea:focus{outline:none;border-color:#3b82f6;}
+    .chatbot-footer{padding:16px 24px;border-top:1px solid #1f2937;flex-shrink:0;}
+    .chatbot-back{background:none;border:none;color:#94a3b8;font:600 14px Inter,sans-serif;cursor:pointer;padding:0;}
+    .chatbot-back:hover{color:#fff;}
+    .chatback-hidden{visibility:hidden;}
+    .cb-result-card{background:rgba(59,130,246,0.1);border:1px solid #3b82f6;border-radius:12px;padding:20px;margin-bottom:18px;}
+    .cb-result-price{font:900 28px Inter,sans-serif;color:#3b82f6;margin-bottom:6px;}
+    .cb-result-term{font:600 15px Inter,sans-serif;color:#e2e8f0;margin-bottom:12px;}
+    .cb-result-list{list-style:none;padding:0;margin:0 0 12px 0;}
+    .cb-result-list li{font:400 14px Inter,sans-serif;color:#cbd5e1;padding:4px 0;}
+    .cb-result-note{font:400 13px Inter,sans-serif;color:#94a3b8;}
+    .cb-actions{display:flex;flex-direction:column;gap:10px;}
+    .cb-btn{padding:14px;border-radius:10px;font:700 15px Inter,sans-serif;cursor:pointer;border:none;text-decoration:none;text-align:center;display:block;}
+    .cb-btn-wa{background:#25d366;color:#fff;}
+    .cb-btn-tg{background:#229ed9;color:#fff;}
+    .cb-btn-swap{background:none;border:1px solid #334155;color:#94a3b8;}
+    body.cb-open{overflow:hidden;}
+    @media(max-width:767px){.chatbot-window{width:100vw;max-width:100vw;height:100vh;max-height:100vh;border-radius:0;}.chatbot-question{font-size:17px;}.chatbot-body{padding:18px;}}
   </style>
 </head>
 <body id="top">
@@ -1077,7 +1115,7 @@
         <div class="hero__content">
           <h1 id="hero-title">Автоматизация малого бизнеса от практика</h1>
           <p class="hero__subtitle">Предприниматель. Сам внедряю AI-решения в свой бизнес — и делаю то же самое для вас.</p>
-          <a class="btn btn--primary hero__cta" href="https://wa.me/79037997718?text=Здравствуйте!%20Хочу%20обсудить%20проект" target="_blank" rel="noopener">Обсудить проект</a>
+          <a class="btn btn--primary hero__cta" data-chatbot="start">Обсудить проект</a>
         </div>
       </div>
     </section>
@@ -1100,6 +1138,7 @@
               <span class="card__meta-label">Срок</span>
               <span class="card__term">3-5 дней</span>
             </div>
+            <button class="cb-calc-btn" data-chatbot="trajectory" data-trajectory="landing">Рассчитать стоимость</button>
           </article>
 
           <article class="card">
@@ -1120,6 +1159,7 @@
               <span class="card__meta-label">Срок</span>
               <span class="card__term">5-10 дней</span>
             </div>
+            <button class="cb-calc-btn" data-chatbot="trajectory" data-trajectory="ai">Рассчитать стоимость</button>
           </article>
 
           <article class="card">
@@ -1142,6 +1182,7 @@
               <span class="card__meta-label">Срок</span>
               <span class="card__term">5-7 дней</span>
             </div>
+            <button class="cb-calc-btn" data-chatbot="trajectory" data-trajectory="calc">Рассчитать стоимость</button>
           </article>
         </div>
         <div class="pricing-note" id="prices">
@@ -1149,7 +1190,7 @@
             <h3>Стоимость</h3>
             <p>Зависит от задачи и объёма работ. Обсудим детали, зафиксируем цену и сроки в простом ТЗ.</p>
           </div>
-          <a class="btn btn--primary pricing-note__btn" href="https://wa.me/79037997718?text=Здравствуйте!%20Хочу%20обсудить%20стоимость%20проекта" target="_blank" rel="noopener">Обсудить стоимость</a>
+          <a class="btn btn--primary pricing-note__btn" data-chatbot="start">Обсудить стоимость</a>
         </div>
       </div>
     </section>
@@ -1452,5 +1493,226 @@
       setHeaderState();
     })();
   </script>
+<!-- CHATBOT START -->
+<div class="chatbot-modal" role="dialog" aria-modal="true" aria-label="Чат-бот расчёта проекта" hidden>
+  <div class="chatbot-overlay"></div>
+  <div class="chatbot-window" tabindex="-1">
+    <div class="chatbot-progress"><div class="chatbot-progress-bar"></div></div>
+    <div class="chatbot-header">
+      <span class="chatbot-title">Быстрый расчёт проекта</span>
+      <button type="button" class="chatbot-close" aria-label="Закрыть">&times;</button>
+    </div>
+    <div class="chatbot-body"></div>
+    <div class="chatbot-footer">
+      <button type="button" class="chatbot-back">&larr; Назад</button>
+    </div>
+  </div>
+</div>
+<!-- CHATBOT END -->
+<!-- CHATBOT JS START -->
+<script>
+(function(){
+'use strict';
+const WA_NUMBER="79037997718";
+const TG_USERNAME="mm_seltech";
+const LS_KEY="seltech_chatbot_v2";
+
+// Точные карты значений для расчёта
+const PAGES_MAP={"1":1,"2-3":3,"4-5":5,"Больше 5":6};
+const PAGES_PRICE={"1":0,"2-3":12000,"4-5":25000,"Больше 5":40000};
+const LANDING_INT={"Просто форма заявки":0,"+Калькулятор":15000,"+Оплата":20000,"+Каталог товаров":25000};
+const AI_PLAT={"Telegram":0,"WhatsApp":10000,"На сайте":15000,"В 1С":25000};
+const AI_FUNC={"Отвечать на вопросы":0,"Принимать заявки":12000,"Считать стоимость":20000,"Обучать сотрудников":30000};
+const AI_KNOW={"Да, готова":0,"Нет, но знаю что ответить":8000,"Нужна помощь со сбором":25000};
+const CALC_CMP={"По параметрам":0,"С загрузкой чертежа":20000,"С визуализацией":35000};
+const CALC_PLACE={"На существующий сайт":0,"На новый сайт":15000,"В Telegram-бота":12000};
+
+const QUESTIONS={
+select:{q:"Что вас интересует?",opts:[["🌐 Сайт / лендинг","landing"],["🤖 AI-ассистент / чат-бот","ai"],["🧮 Калькулятор на сайт","calc"],["💡 Своя задача","custom"]]},
+landing_q1:{q:"Какая цель сайта?",opts:["Визитка","Лендинг услуг","Лендинг товара","Многостраничный"]},
+landing_q2:{q:"Сколько страниц нужно?",opts:["1","2-3","4-5","Больше 5"]},
+landing_q3:{q:"Что нужно встроить?",opts:["Просто форма заявки","+Калькулятор","+Оплата","+Каталог товаров"]},
+ai_q1:{q:"Где будет работать ассистент?",opts:["Telegram","WhatsApp","На сайте","В 1С"]},
+ai_q2:{q:"Что должен делать?",opts:["Отвечать на вопросы","Принимать заявки","Считать стоимость","Обучать сотрудников"]},
+ai_q3:{q:"Есть база знаний?",opts:["Да, готова","Нет, но знаю что ответить","Нужна помощь со сбором"]},
+calc_q1:{q:"Что считаем?",opts:["Стоимость работ","Площадь","Количество материалов","Цену товара"]},
+calc_q2:{q:"Насколько сложный расчёт?",opts:["По параметрам","С загрузкой чертежа","С визуализацией"]},
+calc_q3:{q:"Куда встроить?",opts:["На существующий сайт","На новый сайт","В Telegram-бота"]}
+};
+
+let state={trajectory:null,answers:{},step:"welcome"};
+
+function loadState(){try{const s=localStorage.getItem(LS_KEY);if(s){const p=JSON.parse(s);if(p&&p.step)state=p;}}catch(e){localStorage.removeItem(LS_KEY);}}
+function saveState(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}}
+function clearState(){localStorage.removeItem(LS_KEY);state={trajectory:null,answers:{},step:"welcome"};}
+
+function fmt(n){return n.toLocaleString("ru-RU");}
+
+function calcResult(tr){
+ const a=state.answers;
+ let total=0,term=0,list=[];
+
+ if(tr==="landing"){
+   total=20000+(PAGES_PRICE[a.landing_q2]||0)+(LANDING_INT[a.landing_q3]||0);
+   term=5+(PAGES_MAP[a.landing_q2]||1)*2+((LANDING_INT[a.landing_q3]||0)>0?2:0);
+   list=["Цель: "+a.landing_q1,"Страниц: "+a.landing_q2,"Интеграция: "+a.landing_q3];
+ } else if(tr==="ai"){
+   total=30000+(AI_PLAT[a.ai_q1]||0)+(AI_FUNC[a.ai_q2]||0)+(AI_KNOW[a.ai_q3]||0);
+   term=7+Math.ceil((AI_FUNC[a.ai_q2]||0)/10000)+((AI_KNOW[a.ai_q3]||0)>=25000?3:0);
+   list=["Площадка: "+a.ai_q1,"Функция: "+a.ai_q2,"База знаний: "+a.ai_q3];
+ } else if(tr==="calc"){
+   total=25000+(CALC_CMP[a.calc_q2]||0)+(CALC_PLACE[a.calc_q3]||0);
+   term=7+Math.ceil((CALC_CMP[a.calc_q2]||0)/10000)+((CALC_PLACE[a.calc_q3]||0)===15000?2:0);
+   list=["Что: "+a.calc_q1,"Сложность: "+a.calc_q2,"Куда: "+a.calc_q3];
+ }
+
+ return {total,term,list};
+}
+
+function buildText(tr){
+ const a=state.answers;
+ let lines=["Здравствуйте! Заявка с сайта СЭЛ-Тех."];
+ if(tr==="landing"){lines.push("Услуга: Лендинг","Цель: "+a.landing_q1,"Страниц: "+a.landing_q2,"Интеграция: "+a.landing_q3);}
+ else if(tr==="ai"){lines.push("Услуга: AI-ассистент","Площадка: "+a.ai_q1,"Функция: "+a.ai_q2,"База знаний: "+a.ai_q3);}
+ else if(tr==="calc"){lines.push("Услуга: Калькулятор","Что: "+a.calc_q1,"Сложность: "+a.calc_q2,"Куда: "+a.calc_q3);}
+ else if(tr==="custom"){lines.push("Услуга: Нестандартная задача","Описание: "+(a.custom_text||""));}
+ if(tr!=="custom"){const r=calcResult(tr);lines.push("Предварительная оценка: от "+fmt(Math.round(r.total*0.8))+" до "+fmt(Math.round(r.total*1.2))+" ₽","Срок: ~"+r.term+" рабочих дней.");}
+ lines.push("Контакт: (оставьте здесь свой номер/ник)");
+ return encodeURIComponent(lines.join("\n"));
+}
+
+function progressFor(step){
+ if(step==="welcome"||step==="select")return 0;
+ if(step.endsWith("_q1"))return 33;
+ if(step.endsWith("_q2"))return 66;
+ if(step.endsWith("_q3")||step==="result")return 100;
+ if(step==="custom")return 100;
+ return 0;
+}
+
+const modal=document.querySelector(".chatbot-modal");
+const overlay=modal.querySelector(".chatbot-overlay");
+const win=modal.querySelector(".chatbot-window");
+const bar=modal.querySelector(".chatbot-progress-bar");
+const bodyEl=modal.querySelector(".chatbot-body");
+const backBtn=modal.querySelector(".chatbot-back");
+const closeBtn=modal.querySelector(".chatbot-close");
+
+function openModal(){loadState();modal.hidden=false;document.body.classList.add("cb-open");win.focus();render();}
+function closeModal(){modal.hidden=true;document.body.classList.remove("cb-open");saveState();}
+
+function render(){
+ bar.style.width=progressFor(state.step)+"%";
+ backBtn.classList.toggle("chatback-hidden",state.step==="welcome");
+ bodyEl.innerHTML="";
+ if(state.step==="welcome"){renderWelcome();return;}
+ if(state.step==="select"){renderOptions("select",v=>{state.trajectory=v;state.step=v==="custom"?"custom":v+"_q1";saveState();render();});return;}
+ if(state.step==="custom"){renderCustom();return;}
+ if(state.step==="result_custom"){renderResultCustom();return;}
+ if(state.step==="result"){renderResult();return;}
+ // обычный вопрос траектории
+ const key=state.step;
+ const cfg=QUESTIONS[key];
+ if(!cfg){clearState();render();return;}
+ renderOptions(key,v=>{state.answers[key]=v;advance();saveState();render();});
+}
+
+function renderWelcome(){
+ const hasSaved=state.step!=="welcome"&&state.step!=="result"&&state.step!=="result_custom"&&Object.keys(state.answers).length>0;
+ bodyEl.innerHTML='<h3 class="chatbot-question">Привет! Я помогу оценить задачу за 1 минуту.</h3><p style="color:#94a3b8;font:400 15px Inter,sans-serif;margin-bottom:20px;">Отвечай на вопросы — в конце получишь примерную цену и сроки.</p>';
+ const wrap=document.createElement("div");wrap.className="chatbot-options";
+ if(hasSaved){const b=document.createElement("button");b.className="chatbot-option";b.textContent="▶ Продолжить с шага";b.onclick=()=>render();wrap.appendChild(b);}
+ const start=document.createElement("button");start.className="chatbot-option";start.textContent="Начать";start.onclick=()=>{clearState();state.step="select";saveState();render();};wrap.appendChild(start);
+ bodyEl.appendChild(wrap);
+}
+
+function renderOptions(key,onPick){
+ const cfg=QUESTIONS[key];
+ const h=document.createElement("h3");h.className="chatbot-question";h.textContent=cfg.q;bodyEl.appendChild(h);
+ const wrap=document.createElement("div");wrap.className="chatbot-options";
+ cfg.opts.forEach(o=>{
+   const label=Array.isArray(o)?o[0]:o;
+   const val=Array.isArray(o)?o[1]:o;
+   const b=document.createElement("button");b.type="button";b.className="chatbot-option";b.textContent=label;
+   b.onclick=()=>onPick(val);wrap.appendChild(b);
+ });
+ bodyEl.appendChild(wrap);
+}
+
+function advance(){
+ const tr=state.trajectory;
+ const cur=state.step;
+ if(cur===tr+"_q1")state.step=tr+"_q2";
+ else if(cur===tr+"_q2")state.step=tr+"_q3";
+ else if(cur===tr+"_q3")state.step="result";
+}
+
+function goBack(){
+ const tr=state.trajectory;
+ if(state.step==="select")state.step="welcome";
+ else if(state.step===tr+"_q1")state.step="select";
+ else if(state.step===tr+"_q2")state.step=tr+"_q1";
+ else if(state.step===tr+"_q3")state.step=tr+"_q2";
+ else if(state.step==="result")state.step=tr+"_q3";
+ else if(state.step==="custom")state.step="select";
+ else if(state.step==="result_custom")state.step="welcome";
+ saveState();render();
+}
+
+function renderCustom(){
+ const h=document.createElement("h3");h.className="chatbot-question";h.textContent="Опишите вашу задачу своими словами.";bodyEl.appendChild(h);
+ const ta=document.createElement("textarea");ta.className="chatbot-textarea";ta.placeholder="Чем конкретнее — тем точнее отвечу.";ta.value=state.answers.custom_text||"";
+ ta.oninput=()=>{state.answers.custom_text=ta.value;saveState();};bodyEl.appendChild(ta);
+ const wrap=document.createElement("div");wrap.className="chatbot-options";wrap.style.marginTop="16px";
+ const send=document.createElement("button");send.className="chatbot-option";send.textContent="📱 Отправить в WhatsApp";
+ send.onclick=()=>{window.open("https://wa.me/"+WA_NUMBER+"?text="+buildText("custom"),"_blank","noopener");state.step="result_custom";saveState();render();};wrap.appendChild(send);
+ bodyEl.appendChild(wrap);
+}
+
+function renderResultCustom(){
+ bodyEl.innerHTML='<h3 class="chatbot-question">Заявка отправлена!</h3><p style="color:#94a3b8;font:400 15px Inter,sans-serif;">Если WhatsApp не открылся — напишите нам вручную. Спасибо!</p>';
+ const wrap=document.createElement("div");wrap.className="chatbot-options";
+ const again=document.createElement("button");again.className="chatbot-option";again.textContent="Начать заново";again.onclick=()=>{clearState();openModal();render();};wrap.appendChild(again);
+ bodyEl.appendChild(wrap);
+}
+
+function renderResult(){
+ const r=calcResult(state.trajectory);
+ const min=Math.round(r.total*0.8),max=Math.round(r.total*1.2);
+ bodyEl.innerHTML='<h3 class="chatbot-question">Предварительная оценка</h3><div class="cb-result-card"><div class="cb-result-price">от '+fmt(min)+' до '+fmt(max)+' ₽</div><div class="cb-result-term">Срок: ~'+r.term+' рабочих дней</div><ul class="cb-result-list">'+r.list.map(x=>"<li>"+x+"</li>").join("")+'</ul><div class="cb-result-note">Точная цена после созвона. Это ориентир, не оферта.</div></div>';
+ const wrap=document.createElement("div");wrap.className="cb-actions";
+ const wa=document.createElement("a");wa.className="cb-btn cb-btn-wa";wa.href="https://wa.me/"+WA_NUMBER+"?text="+buildText(state.trajectory);wa.target="_blank";wa.rel="noopener";wa.textContent="📱 Отправить в WhatsApp";wa.onclick=()=>clearState();wrap.appendChild(wa);
+ const tg=document.createElement("a");tg.className="cb-btn cb-btn-tg";tg.href="https://t.me/"+TG_USERNAME+"?text="+buildText(state.trajectory);tg.target="_blank";tg.rel="noopener";tg.textContent="✈️ Написать в Telegram";tg.onclick=()=>clearState();wrap.appendChild(tg);
+ const sw=document.createElement("button");sw.className="cb-btn cb-btn-swap";sw.textContent="🔄 Сменить услугу";sw.onclick=()=>{state.trajectory=null;state.answers={};state.step="select";saveState();render();};wrap.appendChild(sw);
+ bodyEl.appendChild(wrap);
+}
+
+// Привязка кнопок
+document.querySelectorAll("[data-chatbot]").forEach(btn=>{
+ btn.addEventListener("click",e=>{
+   e.preventDefault();
+   const mode=btn.getAttribute("data-chatbot");
+   if(mode==="start"){clearState();openModal();}
+   else if(mode==="trajectory"){clearState();state.trajectory=btn.getAttribute("data-trajectory");state.step=state.trajectory+"_q1";saveState();openModal();}
+ });
+});
+
+closeBtn.addEventListener("click",closeModal);
+overlay.addEventListener("click",closeModal);
+backBtn.addEventListener("click",goBack);
+document.addEventListener("keydown",e=>{if(!modal.hidden&&e.key==="Escape")closeModal();});
+
+// Фокус-ловушка
+modal.addEventListener("keydown",e=>{
+ if(e.key!=="Tab"||modal.hidden)return;
+ const f=Array.from(modal.querySelectorAll('button,a,[tabindex]:not([tabindex="-1"]),textarea')).filter(el=>getComputedStyle(el).visibility!=="hidden");
+ if(!f.length)return;
+ const first=f[0],last=f[f.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+});
+})();
+</script>
+<!-- CHATBOT JS END -->
 </body>
 </html>
